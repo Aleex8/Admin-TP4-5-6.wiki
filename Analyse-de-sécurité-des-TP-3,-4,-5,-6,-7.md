@@ -16,8 +16,6 @@ Tous les biens étants représentés sur le schéma suivant :
 
 ### Web
 
-### PHP
-
 ### Base de données
 
 ### Mail
@@ -42,8 +40,6 @@ Tous les biens étants représentés sur le schéma suivant :
 ### DNS
 
 ### Web
-
-### PHP
 
 ### Base de données
 
