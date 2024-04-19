@@ -27,9 +27,10 @@ Tous les biens étants représentés sur le schéma suivant :
 
 |    Menace   | Probabilité | Impact | Estimation du risque | Contre-mesure |
 | ----------- | ----------- | ------ | -------------------- | ------------- |
+| Accèsnon-autorisé depuis le réseau | Moyenne | Fort | Élevé | Sécuriser des accès administrateur VPS |
 | Id Spoofing |   Moyenne   |  Fort  |         Élevé        |     DNSSEC    |
 | Cache poisonning | Moyenne | Fort | Élevé | DNSSEC |
-| Accèsnon-autorisé depuis le réseau | Moyenne | Fort | Élevé | Sécuriser des accès administrateur VPS |
+
 
 
 
