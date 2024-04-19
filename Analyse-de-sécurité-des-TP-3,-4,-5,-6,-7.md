@@ -9,6 +9,11 @@ Dans le cadre du cours “Administration Systèmes et Réseaux II, il nous est d
 
 Celle-ci doit être réalisée à l’aide des 3 membres du groupe et suivre le canevas explicité dans le syllabus théorique (soit la partie 4.1). Elle sera également publiée sur le wiki du groupe, sur une page dédiée.
 
+Ce rapport est présenté par le groupe 2TL1-9 dont le groupe est composé de 3 membres : 
+DETILLEUX Bruno
+VERVAEREN Lucien
+BRUGGER Alexandre
+
 
 ***
 
