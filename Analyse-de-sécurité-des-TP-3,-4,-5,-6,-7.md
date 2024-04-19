@@ -50,10 +50,10 @@ Les menaces pesant sur les serveurs mail et les mails en général sont les suiv
 | ----------- | ----------- | ------ | -------------------- | ------------- |
 | Accèsnon-autorisé depuis le réseau | Moyenne | Fort | Élevé | Sécuriser des accès administrateur VPS |
 | Id Spoofing |   Moyenne   |  Fort  |         Élevé        |     DNSSEC    |
-| Cache poisonning | Moyenne | Fort | Élevé | DNSSEC |
-| Attaque Brute force      | Moyen            | Utilisation de mot de passe fort et de Fail2Ban              |
-| Spam             | Elevé            | Activer SpamAssassin et configurer DMARC                    |
-| Phishing         | Elevé            | Activer SpamAssassin et configurer DMARC                    |
+| Cache poisonning | Moyenne | Fort  | Élevé                | DNSSEC        |
+| Attaque Brute force | Moyen | Fort | Fort | Utilisation de mot de passe fort et de Fail2Ban              |
+| Spam             | Elevé | Faible | Faible  | Activer SpamAssassin et configurer DMARC                    |
+| Phishing         | Elevé | Moyen | Faible | Activer SpamAssassin et configurer DMARC                    |
 
 
 
