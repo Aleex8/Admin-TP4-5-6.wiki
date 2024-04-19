@@ -5,7 +5,7 @@
 * **Serveur Web Nginx :** Ce serveur est le moyen de communication de l'entreprise souhaitant établir un contact et un marché en ligne. Au dela d'une présence physique l'entreprise peut ainsi développer son marché au dela des frontière grâce à une visibilité sur internet.
 * **Serveur PHP (PHP:8.3-fpm) :** Ce serveur permet un lien et un moyen de communication entre le serveur web et la base de données.
 * **Base de données (MariaDB) :** La base de données est la partie la plus sensible de toute l'infrastructure car elle va contenir toutes les données des utilisateurs ainsi que des employés de l'entreprise et toutes des données sensibles. 
-* **Serveur Mail :*** *  Ce serveur va permettre une communication directe entre les différents membres de l'entreprise et les différents secteurs la composant. Cela permet également un contact plus direct avec les clients.
+* **Serveur Mail :**  Ce serveur va permettre une communication directe entre les différents membres de l'entreprise et les différents secteurs la composant. Cela permet également un contact plus direct avec les clients.
 
 Tous les biens étants représentés sur le schéma suivant : 
 
