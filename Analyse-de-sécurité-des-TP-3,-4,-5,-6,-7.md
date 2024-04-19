@@ -1,5 +1,16 @@
 # Analyse de sécurité
 ## Introduction
+Dans le cadre du cours “Administration Systèmes et Réseaux II, il nous est demandé de réaliser une Analyse de sécurité vue lors des cours théoriques sur les services mis en oeuvre lors de la réalisation des TP 3 à 7 à savoir : 
+* **TP 3** : Sécurisation des VPS 
+* **TP 4** : DNS public
+* **TP 5** : Configuration du service web public
+* **TP 6** : Sécurisation du service web public
+* **TP 7** : Sécurisation du service mail
+
+Celle-ci doit être réalisée à l’aide des 3 membres du groupe et suivre le canevas explicité dans le syllabus théorique (soit la partie 4.1). Elle sera également publiée sur le wiki du groupe, sur une page dédiée.
+
+
+***
 
 ## Identification des biens
 * **Virtual Private Server :** Ce serveur est la base de tous nos TPs, c'est la machine sur laquelle se repose tous nos autres services et serveurs.
@@ -13,6 +24,7 @@ Tous les biens étants représentés sur le schéma suivant :
  
 ![Schéma-réseau-VPS](https://github.com/Aleex8/Admin-TP4-5-6/assets/115705028/1c5a1579-0666-479c-8409-c204e8ca420b)
 
+***
 
 ## Vulnérabilités et menaces
 ### VPS
@@ -42,7 +54,7 @@ Les menaces pesant sur les serveurs mail et les mails en général sont les suiv
 
 - **Spam :** Le spam, souvent utilisé à des fins de publicité mais également de piratage, est un fléau. Cela remplit la mémoire des serveurs, demande des ressources plus qu’importantes et vole toute la bande passante.
 
-
+***
 
 ## Analyse des risques
 
@@ -56,12 +68,13 @@ Les menaces pesant sur les serveurs mail et les mails en général sont les suiv
 | Phishing         | Elevé | Moyen | Faible | Activer SpamAssassin et configurer DMARC                    |
 
 
+***
 
 ## Contre-mesures
 
 ### VPS
 Pour sécuriser l’accès à notre VPS, nous avons commencé par mettre à jour le système d’exploitation à l’aide des commandes sudo apt update et sudo apt upgrade, avons changé le port d’écoute SSH au port 53289. Ensuite, afin de restreindre les droits administrateur, nous avons créé un utilisateur. Nous avons aussi désactivé l’accès SSH de l’utilisateur root et avons configuré un pare-feu (iptables -L)  pour contrôler le trafic entre et sortant de notre serveur. Enfin, nous avons installé Fail2Ban, qui est un framework de prévention contre les intrusions dont le but est de bloquer les adresses IP depuis lesquelles des bots ou des attaquants tentent de pénétrer dans le système. Cela permet d’interdire la connexion ssh pendant un temps donné après un nombre maximum de tentatives de connexion ratées.
-Pour finir, nous avons mis en place une authentification par clé SSH pour les administrateur. Pour faire cela,  nous avons chacun créé une paire de clés SSH dont nous avons copié la clé publique pour la mettre dans le fichier .ssh/authorized_keys du VPS de Lucien afin de pouvoir tous s’y connecter sans mot de passe et d’y travailler tous ensemble.
+Pour finir, nous avons mis en place une authentification par clé SSH pour les administrateur. Pour faire cela,  nous avons chacun créé une paire de clés SSH dont nous avons copié la clé publique pour la mettre dans le fichier .ssh/authorized_keys du VPS de Lucien sur un utilisateur à moindre privilège afin de pouvoir tous s’y connecter sans mot de passe ou via l'aide de notre propre 'PassPhrase' et d’y travailler tous ensemble.
 
 ### DNS
 Pour contrer les attaques IP Spoofing et Cache Poisoning, on a mis en place un mécanisme permettant de vérifier l’authenticité des informations contenues dans une Record DNS (DNSSEC). Cette méthode fournit, pour chaque Resource Record de notre zone, une signature cryptographique afin de s’assurer que le contenu du ressource record n’a pas été modifié (à l’aide d’un hash contenu dans la signature cryptographique) et qu’elle provient bien de la zone indiquée (en chiffrant le hash avec la clé privé de la zone). Ces deux lignes nous permettent de faire tout ça : 
@@ -75,12 +88,33 @@ Les meilleurs moyens de contrer les potentielles menaces qui planent au-dessus d
 ### Base de données
 Afin de protéger la base de données, nous pouvons mettre en place un utilisateur qui a le moins de privilèges possible sur la base de données afin de limiter les dégâts possibles si celui-ci tombe entre de mauvaises mains. Nous mettons également notre base de données dans une zone séparée de tout autre service afin d’éviter des problèmes venant de l’extérieur du réseau. Un serveur intermédiaire va faire office de pont entre la base de données et les autres serveurs du réseau de l’entreprise.
 
+
+
 ### Mail
 Afin de sécuriser les services mail, il est possible de faire du chiffrement de bout en bout et du chiffrement de l’échange, ce qui est même recommandé. Par exemple, en utilisant des ports spécifiques, on peut forcer l’utilisation du chiffrement TLS. Il est également possible et recommandé de faire du chiffrement de bout en bout en utilisant S/MIME ou PGP, ainsi les serveurs eux-mêmes ne peuvent lire le contenu des mails échangés et stockés, uniquement les clients peuvent les déchiffrer. Les filtres anti-spam sont aussi une façon de limiter le trafic indésirable et les intrusions ou les mises hors services de certaines machines. On peut faire en sorte de configurer le serveur pour qu’il ne soit pas en mode Open Relay, configurer le reverse DNS pour le serveur MX, publier les IPs autorisées pour un domaine avec SPF, signer tous les emails sortants avec DKIM, annoncer sa politique de gestion anti-spam avec DMARC et vérifier la conformité d’un domaine mail.
 
+***
+
 ## Gestion des risques résiduels et procédures de détection/réaction/récupération
+* Afin de garantir un maximum de sécurité, nous avons fait en sorte d’utiliser au minimum les images taguées **:latest** lors de la construction de nos containers dockers car dans la majorité des cas, pour chaque software, rien n’est parfaitement sécurisé et l’utilisation d’une version plus jeune n’ayant pas fait ses preuves pourrait éventuellement entraîner des risques non connu actuellement (failles zero-day). Le fait de travailler avec une version moins jeune permet donc de réduire cette possibilité en travaillant avec une version ayant fait ses preuves.
+Attention à ne pas prendre des versions qui ont dû être mise à jour pour cause de faille et vulnérabilités.
+
+* Une gestion actuellement manuelle de consultations des logs est mise en place afin de percevoir l’éventuel trafic et ou tentative d’attaque. Il est important de les consulter régulièrement afin de vérifier que nous ne sommes pas attaqués ou que nous n’avons pas eu une fuite de données sensibles suite à une attaque non répertoriée et ou non détectée.
+
+* En cas de perte éventuelle de données de la db pour cause de problème serveur ou autre, une sauvegarde automatique des données de la db est lancée chaque jour à 00h00 via un script d’automatisation. Cependant dans l’ordre actuel des choses les données ne sont sauvegardées que sur le vps hôte du container pour  une durée maximale de 24h avant d’être écrasée par la nouvelle sauvegarde.
 
 ## Amélioration continue
+* L’objectif serait à terme de sécuriser au maximum nos serveurs en appliquant le principe de moindre privilège dès que l’occasion se présente (comme le fait de mettre en read-only les volumes des conteneurs monter sur un dossier sur le vps hôte)
+
+* Ajouter une potentiel détection automatique d’intrusion ou de tentative d’attaque via les logs
+avec un système d’alarme qui préviendrait alors l’administrateur via mail / notifications push etc etc
+
+* Automatiser la mise à jour des conteneur en utilisant un script afin de mettre à jour les systèmes (ex chaque semaine exécuter un sudo apt update)
+
+* Vérification automatique avec alerte si des ports non utilisés de base s’ouvrent sans raisons apparente
+
+***
+
 
 ### Bibliographie
 - Utilisation de ChatGPT pour la correction de l'orthographe et de certaines structures de phrase sans en changer le contenu ainsi que mise en forme en markdown.
