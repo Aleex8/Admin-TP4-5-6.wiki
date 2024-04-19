@@ -11,6 +11,7 @@ Tous les biens étants représentés sur le schéma suivant :
 
 ## Vulnérabilités et menaces
 ### VPS
+Les plus grandes menaces sur notre VPS sont les droit qu’on donne aux administrateurs et les accès non autorisés depuis le réseau sur notre VPS.  Il est important de restreindre les droits donnés aux administrateurs afin d’éviter des petites erreurs qui pourraient causer des dommages au serveur. Et il faut faire attention aux personnes qui tentent d’accéder à notre VPS depuis un réseau sans avoir les autorisations. Pour cela il faut sécuriser l’accès au VPS.
 
 ### DNS
 
@@ -37,6 +38,8 @@ Tous les biens étants représentés sur le schéma suivant :
 ## Contre-mesures
 
 ### VPS
+Pour sécuriser l’accès à notre VPS, nous avons commencé par mettre à jour le système d’exploitation à l’aide des commandes sudo apt update et sudo apt upgrade, avons changé le port d’écoute SSH au port 53289. Ensuite, afin de restreindre les droits administrateur, nous avons créé un utilisateur. Nous avons aussi désactivé l’accès SSH de l’utilisateur root et avons configuré un pare-feu (iptables -L)  pour contrôler le trafic entre et sortant de notre serveur. Enfin, nous avons installé Fail2Ban, qui est un framework de prévention contre les intrusions dont le but est de bloquer les adresses IP depuis lesquelles des bots ou des attaquants tentent de pénétrer dans le système. Cela permet d’interdire la connexion ssh pendant un temps donné après un nombre maximum de tentatives de connexion ratées.
+Pour finir, nous avons mis en place une authentification par clé SSH pour les administrateur. Pour faire cela,  nous avons chacun créé une paire de clés SSH dont nous avons copié la clé publique pour la mettre dans le fichier .ssh/authorized_keys du VPS de Lucien afin de pouvoir tous s’y connecter sans mot de passe et d’y travailler tous ensemble.
 
 ### DNS
 
