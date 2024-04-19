@@ -1,4 +1,6 @@
 # Analyse de sécurité
+## Introduction
+
 ## Identification des biens
 * **Virtual Private Server :** Ce serveur est la base de tous nos TPs, c'est la machine sur laquelle se repose tous nos autres services et serveurs.
 * **Serveur DNS Bind9 (Internetsystemconssortium/bind9:9.18) :** Ce serveur est là pour faire les redirections de requêtes vers les machines appropriées pour y répondre.
@@ -7,7 +9,10 @@
 * **Base de données (MariaDB) :** La base de données est la partie la plus sensible de toute l'infrastructure car elle va contenir toutes les données des utilisateurs ainsi que des employés de l'entreprise et toutes des données sensibles. 
 * **Serveur Mail :**  Ce serveur va permettre une communication directe entre les différents membres de l'entreprise et les différents secteurs la composant. Cela permet également un contact plus direct avec les clients.
 
-Tous les biens étants représentés sur le schéma suivant : 
+Tous les biens étants représentés sur le schéma suivant :
+ 
+![Schéma-réseau-VPS](https://github.com/Aleex8/Admin-TP4-5-6/assets/115705028/1c5a1579-0666-479c-8409-c204e8ca420b)
+
 
 ## Vulnérabilités et menaces
 ### VPS
@@ -21,11 +26,21 @@ Les plus grandes menaces sur notre VPS sont les droit qu’on donne aux administ
 
 
 ### Web
+Notre serveur web est exposé au danger de la confidentialité des données, dans une certaine mesure, il pourrait demander à l’utilisateur d’entrer des données sensibles telles que des mots de passe ou des données personnelles. Le serveur est aussi vulnérable à toutes sortes d'attaques telles qu’un mauvais contrôle d’accès, des mauvaises configurations de sécurité et une surveillance insuffisante de ce qui entre sur le serveur. C’est pour cette raison que le serveur web doit utiliser TLS et des certificats afin de chiffrer les échanges web, avoir des privilèges réduits et une infrastructure bien séparée en zones, ainsi que des logs bien configurés.
 
 ### Base de données
+Notre base de données a besoin d’être sécurisée d’une manière simple mais efficace, qui est l’autorisation d’accès uniquement via un utilisateur avec des privilèges réduits au maximum afin de limiter les manipulations destructrices aux personnes tierces y ayant accès.
 
 ### Mail
+Les menaces pesant sur les serveurs mail et les mails en général sont les suivantes : 
 
+- **Intégrité des messages :** Il faut à tout prix que le message envoyé soit le même à l’arrivée. Les mails doivent garder leurs contenus intacts durant leur trajet.
+
+- **Confidentialité :** Les mails peuvent parfois contenir des informations sensibles et importantes. Les serveurs mail et serveurs relais ne peuvent pas être en capacité de lire le contenu des mails. Le chiffrement est alors un moyen mis en place pour faire face à ce genre de menaces.
+
+- **Disponibilité :** Les serveurs web peuvent être victimes d'attaques par déni de service ou de compromission. Ceux-ci peuvent être utilisés à des fins d'attaque tierce ou simplement dans le but que le serveur soit hors service pendant un moment.
+
+- **Spam :** Le spam, souvent utilisé à des fins de publicité mais également de piratage, est un fléau. Cela remplit la mémoire des serveurs, demande des ressources plus qu’importantes et vole toute la bande passante.
 
 
 
@@ -36,7 +51,9 @@ Les plus grandes menaces sur notre VPS sont les droit qu’on donne aux administ
 | Accèsnon-autorisé depuis le réseau | Moyenne | Fort | Élevé | Sécuriser des accès administrateur VPS |
 | Id Spoofing |   Moyenne   |  Fort  |         Élevé        |     DNSSEC    |
 | Cache poisonning | Moyenne | Fort | Élevé | DNSSEC |
-
+| Attaque Brute force      | Moyen            | Utilisation de mot de passe fort et de Fail2Ban              |
+| Spam             | Elevé            | Activer SpamAssassin et configurer DMARC                    |
+| Phishing         | Elevé            | Activer SpamAssassin et configurer DMARC                    |
 
 
 
@@ -53,14 +70,17 @@ dnssec-policy default;
 La 1re ligne montre que les signatures sont stockées dans un fichier séparé du fichier de zone original, sous le nom l1-9.zone.signed. La seconde ligne indique que Bind utilise la politique par défaut pour le DNSSEC. Cette politique DNSSEC est un ensemble de paramètres utilisés pour sécuriser le DNS (algorithme cryptographique, type de clés, durées de vie de la clé,...).
 
 ### Web
+Les meilleurs moyens de contrer les potentielles menaces qui planent au-dessus d’un serveur web sont, par exemple, la mise en “quarantaine” du serveur en le mettant dans une zone DMZ (démilitarisée) afin de limiter les dégâts si jamais il y a une menace qui entre. La mise en place de pare-feu est une solution également des plus efficaces pour contrer toute attaque du type force brute. Enfin, la solution pour garder l’intégrité des données circulant est la mise en place de certificats et l’utilisation du protocole HTTPS étant chiffré par TLS.
 
 ### Base de données
+Afin de protéger la base de données, nous pouvons mettre en place un utilisateur qui a le moins de privilèges possible sur la base de données afin de limiter les dégâts possibles si celui-ci tombe entre de mauvaises mains. Nous mettons également notre base de données dans une zone séparée de tout autre service afin d’éviter des problèmes venant de l’extérieur du réseau. Un serveur intermédiaire va faire office de pont entre la base de données et les autres serveurs du réseau de l’entreprise.
 
 ### Mail
-
+Afin de sécuriser les services mail, il est possible de faire du chiffrement de bout en bout et du chiffrement de l’échange, ce qui est même recommandé. Par exemple, en utilisant des ports spécifiques, on peut forcer l’utilisation du chiffrement TLS. Il est également possible et recommandé de faire du chiffrement de bout en bout en utilisant S/MIME ou PGP, ainsi les serveurs eux-mêmes ne peuvent lire le contenu des mails échangés et stockés, uniquement les clients peuvent les déchiffrer. Les filtres anti-spam sont aussi une façon de limiter le trafic indésirable et les intrusions ou les mises hors services de certaines machines. On peut faire en sorte de configurer le serveur pour qu’il ne soit pas en mode Open Relay, configurer le reverse DNS pour le serveur MX, publier les IPs autorisées pour un domaine avec SPF, signer tous les emails sortants avec DKIM, annoncer sa politique de gestion anti-spam avec DMARC et vérifier la conformité d’un domaine mail.
 
 ## Gestion des risques résiduels et procédures de détection/réaction/récupération
 
 ## Amélioration continue
 
 ### Bibliographie
+- Utilisation de ChatGPT pour la correction de l'orthographe et de certaines structures de phrase sans en changer le contenu ainsi que mise en forme en markdown.
