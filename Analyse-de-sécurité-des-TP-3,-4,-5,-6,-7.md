@@ -61,16 +61,16 @@ Les menaces pesant sur les serveurs mail et les mails en général sont les suiv
 
 ***
 
-## Analyse des risques
+## Analyse des risques (classé du plus haut risque au plus bas risque)
 
-|    Menace   | Probabilité | Impact | Estimation du risque | Contre-mesure |
-| ----------- | ----------- | ------ | -------------------- | ------------- |
-| Accèsnon-autorisé depuis le réseau | Moyenne | Fort | Élevé | Sécuriser des accès administrateur VPS |
-| Id Spoofing |   Moyenne   |  Fort  |         Élevé        |     DNSSEC    |
-| Cache poisonning | Moyenne | Fort  | Élevé                | DNSSEC        |
-| Attaque Brute force | Moyen | Fort | Fort | Utilisation de mot de passe fort et de Fail2Ban              |
-| Spam             | Elevé | Faible | Faible  | Activer SpamAssassin et configurer DMARC                    |
-| Phishing         | Elevé | Moyen | Faible | Activer SpamAssassin et configurer DMARC                    |
+|Numéro|    Menace   | Probabilité | Impact | Estimation du risque | Contre-mesure |
+| ---- | ----------- | ----------- | ------ | -------------------- | ------------- |
+|  #1  | Accèsnon-autorisé depuis le réseau | Moyenne | Fort | Élevé | Sécuriser des accès administrateur VPS |
+|  #2  | Id Spoofing |   Moyenne   |  Fort  |         Élevé        |     DNSSEC    |
+|  #3  | Cache poisonning | Moyenne | Fort  | Élevé                | DNSSEC        |
+|  #4  | Attaque Brute force | Moyen | Fort | Fort | Utilisation de mot de passe fort et de Fail2Ban              |
+|  #5  | Phishing         | Elevé | Moyen | Faible | Activer SpamAssassin et configurer DMARC                    |
+|  #6  | Spam             | Elevé | Faible | Faible  | Activer SpamAssassin et configurer DMARC                    |
 
 
 ***
