@@ -29,12 +29,17 @@ Tous les biens étants représentés sur le schéma suivant :
  
 ![Schéma-réseau-VPS2](https://github.com/Aleex8/Admin-TP4-5-6/assets/115705028/55216bd1-cae5-40c0-b8bc-4127fc111799)
 
+Sur notre schéma, nous pouvons voir tous les ports ouverts et utilisés par tous les conteneurs, ainsi que tous les ports ouverts sur le VPS qui sont utilisés par les différents conteneurs tels que le DNS, le Web et le Mail. Nous avons trois réseaux différents car la base de données, étant notre bien le plus précieux, a besoin d'être mise à l'écart dans un réseau séparé afin de garantir un maximum de sécurité. Les services Web, DNS et Mail sont sur le réseau 192.168.128.0/24, les services Web et PHP sur le réseau 192.168.144.0/24 et les services PHP et DB sur le réseau 192.168.160.0/24.
+
+Tous les ports de notre VPS sont de base fermés et seuls ceux utilisés par les services DNS, Web et Mail sont ouverts. Sur notre schéma, on peut clairement remarquer une architecture et une disposition en différentes zones, dont une exposée à l'extérieur, une zone/réseau tampon entre le Web et le PHP, et enfin une zone sécurisée et à l'écart étant notre base de données en lien avec le serveur PHP.
+
 
 ***
 
 ## Vulnérabilités et menaces
 ### VPS
 Les plus grandes menaces sur notre VPS sont les droit qu’on donne aux administrateurs et les accès non autorisés depuis le réseau sur notre VPS.  Il est important de restreindre les droits donnés aux administrateurs afin d’éviter des petites erreurs qui pourraient causer des dommages au serveur. Et il faut faire attention aux personnes qui tentent d’accéder à notre VPS depuis un réseau sans avoir les autorisations. Pour cela il faut sécuriser l’accès au VPS.
+Le VPS, lorsqu'il n'est pas configuré correctement, est vulnérable aux attaques de type "brute force". Lorsque le VPS n'est pas correctement configuré, il peut aussi être vulnérable aux attaques de type "brute force", c'est-à-dire que les attaquants tentent de trouver les identifiants (et même les clés de chiffrement) en essayant de manière excessive tous les mots de passe possibles.
 
 ### DNS
 - ID Spoofing (ou usurpation d’identité) : La personne malveillante va s’insérer entre le client et son résolveur lors d’une requête afin de générer une fausse réponse (censé venir du résolveur mais ducoup qui vient de la personne malveillante) au client afin de le rediriger vers une ip malveillante. La personne malveillante peut faire cela en essayant de récupérer l’ID de l’en-tête des requêtes du client vers ce résolveur ou en la cherchant dans les requêtes faites au préalable par le client vers le résolveur. La personne malveillante utilisera cet ID comme en-tête de sa fausse réponse pour l’envoyer vers le client ciblé.
@@ -79,8 +84,11 @@ Les menaces pesant sur les serveurs mail et les mails en général sont les suiv
 ## Contre-mesures
 
 ### VPS
-Pour sécuriser l’accès à notre VPS, nous avons commencé par mettre à jour le système d’exploitation à l’aide des commandes sudo apt update et sudo apt upgrade, avons changé le port d’écoute SSH au port 53289. Ensuite, afin de restreindre les droits administrateur, nous avons créé un utilisateur. Nous avons aussi désactivé l’accès SSH de l’utilisateur root et avons configuré un pare-feu (iptables -L)  pour contrôler le trafic entre et sortant de notre serveur. Enfin, nous avons installé Fail2Ban, qui est un framework de prévention contre les intrusions dont le but est de bloquer les adresses IP depuis lesquelles des bots ou des attaquants tentent de pénétrer dans le système. Cela permet d’interdire la connexion ssh pendant un temps donné après un nombre maximum de tentatives de connexion ratées.
+Pour sécuriser l’accès à notre VPS, nous avons commencé par mettre à jour le système d’exploitation et avons changé le port d’écoute SSH au port 53289. Ensuite, afin de restreindre les droits administrateur, nous avons créé un utilisateur. Nous avons aussi désactivé l’accès SSH de l’utilisateur root et avons configuré un pare-feu (iptables -L)  pour contrôler le trafic entre et sortant de notre serveur. Enfin, nous avons mis en place une sécurisation contre les attaques de type brute force en utilisant Fail2Ban, qui bloque les adresses IP tentant de pénétrer dans le système après un nombre maximal de tentatives de connexion ratées, limitant ainsi l'accès SSH pour un certain temps.
 Pour finir, nous avons mis en place une authentification par clé SSH pour les administrateur. Pour faire cela,  nous avons chacun créé une paire de clés SSH dont nous avons copié la clé publique pour la mettre dans le fichier .ssh/authorized_keys du VPS de Lucien sur un utilisateur à moindre privilège afin de pouvoir tous s’y connecter sans mot de passe ou via l'aide de notre propre 'PassPhrase' et d’y travailler tous ensemble.
+Afin de garantir un maximum de sécurité, nous avons fait également en sorte d’utiliser au minimum les images taguées :latest lors de la construction de nos containers dockers car dans la majorité des cas, pour chaque software, rien n’est parfaitement sécurisé et l’utilisation d’une version plus jeune n’ayant pas fait ses preuves pourrait éventuellement entraîner des risques non connu actuellement (failles zero-day). Le fait de travailler avec une version moins jeune permet donc de réduire cette possibilité en travaillant avec une version ayant fait ses preuves.
+Attention à ne pas prendre des versions qui ont dû être mise à jour pour cause de faille et vulnérabilités.
+
 
 ### DNS
 Pour contrer les attaques IP Spoofing et Cache Poisoning, on a mis en place un mécanisme permettant de vérifier l’authenticité des informations contenues dans une Record DNS (DNSSEC). Cette méthode fournit, pour chaque Resource Record de notre zone, une signature cryptographique afin de s’assurer que le contenu du ressource record n’a pas été modifié (à l’aide d’un hash contenu dans la signature cryptographique) et qu’elle provient bien de la zone indiquée (en chiffrant le hash avec la clé privé de la zone). Ces deux lignes nous permettent de faire tout ça : 
@@ -93,7 +101,8 @@ Les meilleurs moyens de contrer les potentielles menaces qui planent au-dessus d
 
 ### Base de données
 Afin de protéger la base de données, nous pouvons mettre en place un utilisateur qui a le moins de privilèges possible sur la base de données afin de limiter les dégâts possibles si celui-ci tombe entre de mauvaises mains. Nous mettons également notre base de données dans une zone séparée de tout autre service afin d’éviter des problèmes venant de l’extérieur du réseau. Un serveur intermédiaire va faire office de pont entre la base de données et les autres serveurs du réseau de l’entreprise.
-
+Nous avons également mis en place une vérification des requêtes SQL envoyées à la base de données, ce qui permet d’accepter ou de rejeter certaines requêtes qui n'auraient pas le droit d’être exécutées avec l’utilisateur de base de données standard. Nous avons donc un système fonctionnant avec des requêtes paramétrées qui doivent être valides pour être traitées.
+Si jamais la base de données est attaquée d’une quelconque manière, dans notre cas ce n'est pas grave car nous n'avons pas de données sensibles. Cependant, dans le cas d’une base de données contenant des données sensibles, il serait préférable d’avoir des sauvegardes régulières permettant de restaurer la base de données si celle-ci est supprimée par exemple. Il est également recommandé d'avoir un reverse proxy au niveau des serveurs web pour bloquer les requêtes non autorisées afin que les serveurs web ne fassent pas directement des requêtes à la base de données. Mal configurer le reverse proxy pourrait être dangereux et donner plusieurs failles donc il faut bien faire attention à bien configurer le reverse proxy. De plus, il est fortement recommandé d’avoir une bonne architecture séparant les différents services afin d’éviter que la base de données soit facilement accessible depuis l’extérieur.
 
 
 ### Mail
