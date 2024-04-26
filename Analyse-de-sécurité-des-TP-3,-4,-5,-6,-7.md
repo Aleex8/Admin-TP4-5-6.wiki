@@ -74,9 +74,10 @@ Les menaces pesant sur les serveurs mail et les mails en général sont les suiv
 |  #1  | Accèsnon-autorisé depuis le réseau | Moyenne | Fort | Élevé | Sécuriser des accès administrateur VPS |
 |  #2  | Id Spoofing |   Moyenne   |  Fort  |         Élevé        |     DNSSEC    |
 |  #3  | Cache poisonning | Moyenne | Fort  | Élevé                | DNSSEC        |
-|  #4  | Attaque Brute force | Moyen | Fort | Fort | Utilisation de mot de passe fort et de Fail2Ban              |
-|  #5  | Phishing         | Elevé | Moyen | Faible | Activer SpamAssassin et configurer DMARC                    |
-|  #6  | Spam             | Elevé | Faible | Faible  | Activer SpamAssassin et configurer DMARC                    |
+|  #4  | Attaque Brute force | Moyen | Fort | Élevé | Utilisation de mot de passe fort et de Fail2Ban              |
+|  #5  | Phishing         | Elevé | Moyen | Élevé | Activer SpamAssassin et configurer DMARC                    |
+|  #6  | Spam             | Elevé | Faible | Moyen | Activer SpamAssassin et configurer DMARC                    |
+|  #7  | Injections requêtes SQL  | Moyen | Faible | Moyen  | Mise en place de Pare-feu ainsi que de requêtes SQL paramétrée |
 
 
 ***
@@ -95,9 +96,13 @@ Pour contrer les attaques IP Spoofing et Cache Poisoning, on a mis en place un m
 inline-signing yes;
 dnssec-policy default;
 La 1re ligne montre que les signatures sont stockées dans un fichier séparé du fichier de zone original, sous le nom l1-9.zone.signed. La seconde ligne indique que Bind utilise la politique par défaut pour le DNSSEC. Cette politique DNSSEC est un ensemble de paramètres utilisés pour sécuriser le DNS (algorithme cryptographique, type de clés, durées de vie de la clé,...).
+Cette méthode DNSSEC permet de garantir l’authenticité et l’intégrité des échanges DNS, mais elle a une faille. Le DNSSEC ne garantit pas la confidentialité des échanges DNS ; le trafic DNS est échangé en clair. Pour résoudre cela, nous avons chiffré le trafic DNS en encapsulant les messages DNS dans des requêtes HTTP (qui sont elles-mêmes encapsulées dans du TLS). Ceci se nomme DNS over HTTP (DoH).
 
 ### Web
 Les meilleurs moyens de contrer les potentielles menaces qui planent au-dessus d’un serveur web sont, par exemple, la mise en “quarantaine” du serveur en le mettant dans une zone DMZ (démilitarisée) afin de limiter les dégâts si jamais il y a une menace qui entre. La mise en place de pare-feu est une solution également des plus efficaces pour contrer toute attaque du type force brute. Enfin, la solution pour garder l’intégrité des données circulant est la mise en place de certificats et l’utilisation du protocole HTTPS étant chiffré par TLS.
+Le protocole HTTPS avec chiffrement par TLS a pourtant une faille. Il est vulnérable aux attaques Drowns, qui consistent en des connexions SSL v2 afin d’espionner les accès TLS et en déduire la clé privée employée par le client cible qui se connecte avec les accès TLS.
+Nous avons également mis en place une vérification des ports utilisés et nous utilisons des composants à jour. Le principe du moindre privilège est aussi appliqué dans ce cas, et SURTOUT dans ce cas. Pour terminer, nous surveillons (comme pour tous les autres services) les journaux afin de détecter si une personne malveillante n'aurait pas réussi à s'infiltrer dans notre réseau/infrastructure.
+
 
 ### Base de données
 Afin de protéger la base de données, nous pouvons mettre en place un utilisateur qui a le moins de privilèges possible sur la base de données afin de limiter les dégâts possibles si celui-ci tombe entre de mauvaises mains. Nous mettons également notre base de données dans une zone séparée de tout autre service afin d’éviter des problèmes venant de l’extérieur du réseau. Un serveur intermédiaire va faire office de pont entre la base de données et les autres serveurs du réseau de l’entreprise.
