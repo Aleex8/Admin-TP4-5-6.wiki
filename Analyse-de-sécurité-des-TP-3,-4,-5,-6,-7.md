@@ -27,7 +27,8 @@ Ce rapport est présenté par le groupe 2TL1-9 dont le groupe est composé de 3 
 
 Tous les biens étants représentés sur le schéma suivant :
  
-![Schéma-réseau-VPS](https://github.com/Aleex8/Admin-TP4-5-6/assets/115705028/1c5a1579-0666-479c-8409-c204e8ca420b)
+![Schéma-réseau-VPS2](https://github.com/Aleex8/Admin-TP4-5-6/assets/115705028/55216bd1-cae5-40c0-b8bc-4127fc111799)
+
 
 ***
 
