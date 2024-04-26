@@ -101,12 +101,16 @@ Afin de sécuriser les services mail, il est possible de faire du chiffrement de
 ***
 
 ## Gestion des risques résiduels et procédures de détection/réaction/récupération
-* Afin de garantir un maximum de sécurité, nous avons fait en sorte d’utiliser au minimum les images taguées **:latest** lors de la construction de nos containers dockers car dans la majorité des cas, pour chaque software, rien n’est parfaitement sécurisé et l’utilisation d’une version plus jeune n’ayant pas fait ses preuves pourrait éventuellement entraîner des risques non connu actuellement (failles zero-day). Le fait de travailler avec une version moins jeune permet donc de réduire cette possibilité en travaillant avec une version ayant fait ses preuves.
-Attention à ne pas prendre des versions qui ont dû être mise à jour pour cause de faille et vulnérabilités.
+* Établir et sécuriser des systèmes de surveillances de logs sur chaque serveur et les rediriger vers une même sortie, empêcher l’accès au log permet d’éviter que l’attaquant récolte des données importantes sur l’état des serveurs et leurs fonctionnement, de plus cela permettrait de centraliser les informations pour y avoir accès plus facilement et pouvoir les analyser de manière efficace.
 
-* Une gestion actuellement manuelle de consultations des logs est mise en place afin de percevoir l’éventuel trafic et ou tentative d’attaque. Il est important de les consulter régulièrement afin de vérifier que nous ne sommes pas attaqués ou que nous n’avons pas eu une fuite de données sensibles suite à une attaque non répertoriée et ou non détectée.
+* Il faudrait également établir un système d’alerte automatique afin d’être informé rapidement en cas d’attaque, de crash ou autre problème pouvant arriver afin de pouvoir réagir le plus rapidement possible.
 
-* En cas de perte éventuelle de données de la db pour cause de problème serveur ou autre, une sauvegarde automatique des données de la db est lancée chaque jour à 00h00 via un script d’automatisation. Cependant dans l’ordre actuel des choses les données ne sont sauvegardées que sur le vps hôte du container pour  une durée maximale de 24h avant d’être écrasée par la nouvelle sauvegarde.
+
+* Prévoir des analyses de vulnérabilités de manière récurrente afin d’évaluer et identifier les possibles failles non connues actuellement dans notre système et de vérifier que les contres-mesures déjà mises en place soient toujours d’actualité
+
+* Mettre en place un test de continuité qui sera effectué régulièrement afin d’évaluer notre capacité à récupérer rapidement après un incident (sécurité, perte de données, crash,...) et établir des plans en réponse aux incidents qui permettront également une récupération rapide et fonctionnelle.
+
+* Dans notre cas la formation et la sensibilisation n’est pas de première ordre car tous les acteurs du système s’occupent du développement de celui-ci, nous sommes donc déjà conscients des risques, et des manœuvres recommandées ou non recommandées. Cependant il pourrait être intéressant de se renseigner d’avantage sur d’autres menaces éventuels et de se tenir à jour par rapport à celle déjà existantes 
 
 ## Amélioration continue
 * L’objectif serait à terme de sécuriser au maximum nos serveurs en appliquant le principe de moindre privilège dès que l’occasion se présente (comme le fait de mettre en read-only les volumes des conteneurs monter sur un dossier sur le vps hôte)
@@ -117,6 +121,7 @@ avec un système d’alarme qui préviendrait alors l’administrateur via mail 
 * Automatiser la mise à jour des conteneur en utilisant un script afin de mettre à jour les systèmes (ex chaque semaine exécuter un sudo apt update)
 
 * Vérification automatique avec alerte si des ports non utilisés de base s’ouvrent sans raisons apparente
+
 
 ***
 
