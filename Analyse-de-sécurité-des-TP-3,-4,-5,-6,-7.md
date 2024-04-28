@@ -131,7 +131,7 @@ Nous tenons également à préciser que dans le cadre d'échanges de mails avec 
 
 * Dans notre cas la formation et la sensibilisation n’est pas de première ordre car tous les acteurs du système s’occupent du développement de celui-ci, nous sommes donc déjà conscients des risques, et des manœuvres recommandées ou non recommandées. Cependant il pourrait être intéressant de se renseigner d’avantage sur d’autres menaces éventuels et de se tenir à jour par rapport à celle déjà existantes 
 
-## Amélioration continue
+## Maintenance à long terme
 * L’objectif serait à terme de sécuriser au maximum nos serveurs en appliquant le principe de moindre privilège dès que l’occasion se présente (comme le fait de mettre en read-only les volumes des conteneurs monter sur un dossier sur le vps hôte)
 
 * Ajouter une potentiel détection automatique d’intrusion ou de tentative d’attaque via les logs
