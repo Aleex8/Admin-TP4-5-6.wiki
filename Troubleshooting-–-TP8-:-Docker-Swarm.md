@@ -26,10 +26,34 @@ La commande Docker couplée à des paramètres permet d’exécuter pas mal d’
 	* « docker node ls » : cette commande permet de lister tous les nœuds faisant partie et étant géré par le ‘swarm’.
 	* « docker node remove [id du nœud] » : cette dernière commande va permettre de supprimer un nœud existant.
 
+***
 
 ## Collecte des symptômes
+-	Dans la collecte des symptômes nous avions ceci comme problème lorsque l’on voulait ajouter le VPS de Bruno ou bien d’Alexandre au VPS leader (celui de Lucien) :
+
+![image](https://github.com/Aleex8/Admin-TP4-5-6/assets/116179598/0926a467-79c3-46a1-9918-1c7b9669d458)
+
+-	Ensuite, après avoir ouvert le port 2377 du VPS de Lucien pour les adresses ip des 2 autres VPS nous avons réessayé les opérations et désormais nous obtenions ceci comme résultat : 
+
+![image](https://github.com/Aleex8/Admin-TP4-5-6/assets/116179598/80cde238-f212-4358-b4c7-15a7b142bda0)
+
+-	Mais les 2 VPS étaient alors ajoutés en tant que ‘worker’ et non en tant que  ‘manager’, et lorsque l’on générait une ‘token manager’ (comme ceci) :
+
+![image](https://github.com/Aleex8/Admin-TP4-5-6/assets/116179598/46798db3-da79-473d-aa04-4e6c5fb9153e)
+
+-	et qu’on essayait de les ajouter nous obtenions ceci comme réponse : 
+
+![image](https://github.com/Aleex8/Admin-TP4-5-6/assets/116179598/b67326b2-43e5-4908-9bd7-735727a45904)
+
+***
 
 ## Analyse et explications du problème
+
+Le port utilisé par Swarm pour établir des connexions avec les nœuds (machines) tels que les ‘workers’ et les ‘managers’ est le port 2377, mais celui-ci n’est pas ouvert par défaut. Lorsque nous voulons ajouter des machines à notre Swarm en tant que ‘workers’, il suffit d'ouvrir le port 2377 sur la machine ‘leader’. Cependant, pour que ces machines puissent rejoindre le Swarm en tant que ‘managers’, une configuration supplémentaire est nécessaire.
+
+En effet, les ‘managers’ nécessitent une communication bidirectionnelle avec le ‘leader’ pour participer pleinement à la gestion du cluster. Par conséquent, outre l'ouverture du port 2377 sur la machine ‘leader’, il est essentiel de permettre les requêtes entrantes sur ce port en provenance de l'adresse IP du ‘leader’ vers les autres machines du Swarm. Cela garantit que les ‘managers’ peuvent établir une connexion sécurisée avec le ‘leader’ et participer activement à l'orchestration des conteneurs.
+
+***
 
 ## Proposition de résolution
 - Afin de résoudre le problème nous avons d’abord regardé quels ports étaient utilisé avec la commande suivante ‘ufw’ qui nous retournait ceci pour le VPS leader (et pareil pour les 2 autres VPS à part que les ports ssh sont différents sur chacun) :
@@ -44,9 +68,7 @@ La commande Docker couplée à des paramètres permet d’exécuter pas mal d’
 - Ensuite nous avons essayé d’ajouter les 2 VPS en tant que ‘manager’ dans le ‘swarm’ et cela a réussi (exemple avec le VPS de Bruno sur l’image ci-dessous) :
 <img width="454" alt="image" src="https://github.com/Aleex8/Admin-TP4-5-6/assets/146028413/9e408dc1-182f-4664-8b6c-1043df31572c">
 
-
-
-
+***
 
 ## Résultats attendus
 ![image](https://github.com/Aleex8/Admin-TP4-5-6/assets/115705028/0668d5b8-2f86-4ca2-931d-8b540319d003)
@@ -59,6 +81,9 @@ La commande Docker couplée à des paramètres permet d’exécuter pas mal d’
 
 ![image](https://github.com/Aleex8/Admin-TP4-5-6/assets/115705028/9d1274de-d88f-4a64-bd1c-8b989f8eb4ce)
 
+*** 
 
 ## Conclusion
 En conclusion le port 2377 doit être ouvert sur toutes machines composant le ‘swarm’ qui a des privilèges d’exécution et de gestion d’autres machines/nœuds (tel que les ‘managers’ qui gèrent les ‘workers’) ainsi que supervision et contrôle du cluster. Les communications entre ‘managers’ et entre ‘managers’ et ‘leader’ sont des communications bidirectionnelle nécessitant donc une opération supplémentaire au niveau de l’accès des ports.
+
+La résolution de ce problème peut être trouvée très rapidement comme très lentement, si on ne se renseigne pas sur la documentation des softwares que nous utilisons, nous pouvons perdre beaucoup de temps à chercher et à tourner en rond. Il faut se mettre en tête que lorsque nous essayons de faire communiquer entre eux différents services / machines, il faut automatiquement bien s'assurer que les ports de communications nécessaires soient bien établis, actifs et paramétrés de la manière adéquate. Nous avons eu également un problème similaire lors de l'élaboration du tp9 où un problème de port empêchait la communication de nos services dans notre stack lorsqu'ils étaient déployés sur un nœud différent.
