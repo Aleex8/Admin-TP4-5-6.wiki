@@ -14,6 +14,7 @@ Toutes les commandes ufw sont des règles sur les connexions entrantes et sortan
 	* **```ufw delete allow from [ip] to any port [port] proto tcp```** : cette commande-ci permet de supprimer la règle permettant la connexion au port spécifié pour l’adresse ip spécifiée.
     * **```ufw enable```** : cette commande permet l’activation de ‘ufw’ car celui-ci n’est pas activé par défaut sur les appareils Ubuntu/Linux. Il permet également de mettre à jour les règles actives en activant les règles créent depuis la dernière « mise à jour ».
 	* **```ufw status```** : cette commande permet de vérifier le statut actuel de l’outil ainsi qu’un résumé des règles misent en placent. (**```ufw status verbose```** permet une description détaillée de toutes les règles misent en application ainsi que la direction du trafic dans les règles)
+
 Docker
 -	Machine/lien : VPS leader et VPS worker et/ou manager
 -	Commande : **```docker swarm init```** | **```docker swarm join --token [token] [ip]:[port]```** | **```docker swarm leave```** | **```docker swarm join-token manager```** | **```docker node ls```** | **```docker node remove [id du nœud]```**
