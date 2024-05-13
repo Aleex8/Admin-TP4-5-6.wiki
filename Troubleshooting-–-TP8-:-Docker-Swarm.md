@@ -2,7 +2,7 @@
 - Brugger Alexandre
 - Vervaeren Lucien
 - Detilleux Bruno
-Groupe : l1-9
+- Groupe : l1-9
 
 ## Outils / commandes
 
