@@ -26,13 +26,22 @@ o	“docker swarm join-token manager” : cette commande permet de générer un 
 o	« docker node ls » : cette commande permet de lister tous les nœuds faisant partie et étant géré par le ‘swarm’.
 o	« docker node remove [id du nœud] » : cette dernière commande va permettre de supprimer un nœud existant.
 
+***
 
 ## Collecte des symptômes
 
+***
+
 ## Analyse et explications du problème
+
+***
 
 ## Proposition de résolution
 
+***
+
 ## Résultats attendus
+
+***
 
 ## Conclusion
