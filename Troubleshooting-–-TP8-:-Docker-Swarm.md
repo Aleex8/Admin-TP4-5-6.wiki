@@ -32,6 +32,21 @@ La commande Docker couplée à des paramètres permet d’exécuter pas mal d’
 ## Analyse et explications du problème
 
 ## Proposition de résolution
+- Afin de résoudre le problème nous avons d’abord regardé quels ports étaient utilisé avec la commande suivante ‘ufw’ qui nous retournait ceci pour le VPS leader (et pareil pour les 2 autres VPS à part que les ports ssh sont différents sur chacun) :
+<img width="454" alt="image" src="https://github.com/Aleex8/Admin-TP4-5-6/assets/146028413/7c38a85f-a3f3-4582-b05e-656801ada9b8">
+
+- Nous avons donc ouvert le port 2377 sur le VPS de Lucien pour les 2 autres VPS comme ceci (avec leurs adresses ip respectives) :
+<img width="454" alt="image" src="https://github.com/Aleex8/Admin-TP4-5-6/assets/146028413/5f2cd3a6-d306-4f1e-b05e-31c327559476">
+
+- Après avoir donc fait ceci nous pouvions enfin ajouter les VPS de Bruno et Alexandre en tant que ‘worker’ mais on ne pouvait pas encore les ajouter en tant que ‘manager’ donc nous avons également ouvert les ports 2377 sur les 2 autres VPS (exemple ci-dessous avec le VPS de Bruno, mêmes opérations avec le VPS de Alexandre : 
+<img width="454" alt="image" src="https://github.com/Aleex8/Admin-TP4-5-6/assets/146028413/778aa16f-374c-42d2-8c04-4b186fea33a5">
+
+- Ensuite nous avons essayé d’ajouter les 2 VPS en tant que ‘manager’ dans le ‘swarm’ et cela a réussi (exemple avec le VPS de Bruno sur l’image ci-dessous) :
+<img width="454" alt="image" src="https://github.com/Aleex8/Admin-TP4-5-6/assets/146028413/9e408dc1-182f-4664-8b6c-1043df31572c">
+
+
+
+
 
 ## Résultats attendus
 ![image](https://github.com/Aleex8/Admin-TP4-5-6/assets/115705028/0668d5b8-2f86-4ca2-931d-8b540319d003)
@@ -46,3 +61,4 @@ La commande Docker couplée à des paramètres permet d’exécuter pas mal d’
 
 
 ## Conclusion
+En conclusion le port 2377 doit être ouvert sur toutes machines composant le ‘swarm’ qui a des privilèges d’exécution et de gestion d’autres machines/nœuds (tel que les ‘managers’ qui gèrent les ‘workers’) ainsi que supervision et contrôle du cluster. Les communications entre ‘managers’ et entre ‘managers’ et ‘leader’ sont des communications bidirectionnelle nécessitant donc une opération supplémentaire au niveau de l’accès des ports.
