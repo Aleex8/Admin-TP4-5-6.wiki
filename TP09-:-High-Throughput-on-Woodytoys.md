@@ -47,6 +47,30 @@ Le CDN va servir dans le cadre de notre infrastructure à tout simplement fourni
 Dans le cadre du cours nous avons été inciter à utiliser le service CDN de chez GCore (qui est gratuit). Ce CDN étant réputé pour être efficace et fiable.
 
 ## Configuration du service et intégration du système avec notre DNS
+Afin de configurer GCore avec notre DNS nous avons suivis les instructions données sur le site, et les étapes à opérer au niveau de notre DNS furent les suivantes : 
+- Ajouter dans notre fichier de zone de notre DNS la ligne suivante : 
 
+   ```cdn.www.l1-9.ephec-ti.be. CNAME cl-glea58852f.gcdn.co.```
+   > Nous avons dû indiquer le CNAME avec un chemin absolu car le chemin relatif ne fonctionnait pas dans notre cas.
+
+- Ensuite nous avons du changer le chemin où aller chercher l'image afin qu'il puisse aller chercher celle hébergée sur les serveurs du CDN. Pour faire ceci nous avons modifier le chemin source de l'image dans le fichier HTML '**index.html**' comme ceci : 
+
+  ```<img style="position: absolute ; top:0 ; left: 0; z-index: -100;" src="http://cdn.www.l1-9.ephec-ti.be/5mo.jpg" alt="image"/>```
+
+## Résultats après avoir mis en place un CDN
+Nous avons enfin des temps de chargement convenable tournant en dessous de la seconde comparé à avant où l'on tournait souvent aux alentours des 5 à 13 secondes de chargement. 
+
+Voici donc le résultat obtenu au niveau des temps de chargement ainsi que de l'origine de l'image étant bien en provenance du CDN : 
+
+![image](https://github.com/Aleex8/Admin-TP4-5-6/assets/115705028/7440f6b7-e697-423c-a049-a5e79a9858f0)
+
+![image](https://github.com/Aleex8/Admin-TP4-5-6/assets/115705028/f1bfe89f-1626-4f7d-9aaa-e071b2e20e40)
+
+Grâce à la mise en place de ceci cela nous permet d'avoir des améliorations tel que : 
+- Un gain de temps au niveau du chargement de la page web au niveau des éléments et ressources statique
+- Une diminution au niveau de la charge de travail de nos services sur nos VPS permettant ainsi plus de trafic qu'auparavant sans les surcharger
+- Améliorer la disponibilité de notre site internet sans y changer la scalabilité
+
+Voilà donc les atouts de la mise en place de moyen tel que celui-ci et l'impact positif que cela peut avoir sur un site non optimisé. 
 
 # 4. Database
