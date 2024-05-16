@@ -28,7 +28,7 @@ Dans ce code, la fonction get_last_product() initie une demande de lecture dans 
 * si cette valeur n'existe pas (renvoie null) alors on effectue une demande de lecture au niveau de la db et ensuite on l'écrit dans la cache pour un temps de vie de 60s.
 
 ## Résultat :
-voici l'image de la durée de la requête quand on s'adresse directement à la db : 
+Voici l'image de la durée de la requête quand on s'adresse directement à la db : 
 
 ![before_cache](https://github.com/Aleex8/Admin-TP4-5-6/assets/116179598/4240dacb-e24f-4f84-9507-0710fdf6bf1e)
 
@@ -73,4 +73,33 @@ Grâce à la mise en place de ceci cela nous permet d'avoir des améliorations t
 
 Voilà donc les atouts de la mise en place de moyen tel que celui-ci et l'impact positif que cela peut avoir sur un site non optimisé. 
 
-# 4. Database
+# 4. Database : réplication de type `read - write`
+Dans le cadre de la haute disponibilité les infrastructures sont plus souvent sollicitée en terme de lecture qu'en terme d'écriture. De ce fait les bases de données sont souvent l'élément en surcharge dans les infrastructures étant généralement plus "lente" que les autres services (car elles doivent lire et traiter de grandes quantités de données).
+
+Pour remédier à ce genre de problèmes récurrent une technique souvent appliquée est la réplication des données des base de données en créant plusieurs instances de base de données. 
+
+## Fonctionnement
+Généralement il y a une base de données qui est la base de données `maitresse` où les opérations d'écriture et de lecture se feront, et il y a une ou plusieurs base de données `esclaves` qui vont être sollicitées en lecture.
+
+La base de données maitresse va être la base de données mise à jour en première (traitant les données en écriture en priorité) et les base de données esclaves vont être des copies de la base de données maitresse.
+> Les bases de données esclaves souvent sont réparties en 2 catégories : 
+> - celles qui sont copiées en synchrone et donc vont copier les données dés qu'une modification est appliquée à la base de données maitresse
+> - celles qui sont copiées en asynchrone et qui vont être sollicitée en lecture vont être des images de la base de données maitresse et seront "mises à jour" une fois de temps en temps (la récurrence étant définie par l'entreprise)
+
+## Exemple
+Pour expliciter un peu le concept nous pouvons imaginer une entreprise qui a beaucoup de client par jour se connectant au site web qui permet d'entrer de nouvelles données dans la base de données. Il y a des clients qui vont juste venir solliciter leurs données sans y écrire car exemple "ils sont déjà inscrit". La base de données devant traiter beaucoup de données est généralement plus lente et va donc passer un temps donné pour répondre à la requête d'un client. Pour éviter des temps de chargement trop long lorsque plusieurs clients font une requête en même temps (imaginons) un load balancer va répartir la charge en faisant appel à la base de données esclave qui traite les données en lecture.
+
+Ainsi la charge va être répartie accélérant le nombre de requête auquel le système peut répondre. Nous avons alors une répartition de charge comme ce que veut le principe de haute disponibilité.
+
+## Les avantages
+Les majeurs atouts d'un système comme ça sont : 
+- Pour le `synchrone` : 
+    - Une répartition des charges accrue permettant à la DB maitre de traiter prioritairement les requêtes en quête d'écriture
+    - La perte de données réduite en cas de défaillance de la base de données maitresse car celles-ci mettent à jour directement les informations
+
+- Pour `l'asynchrone` : 
+    - Une répartition des charges avec une latence ne ralentissant ainsi pas la base de données maitresse
+    - Une récupération de backup sans risque d'erreur de lecture (car dans le système asynchrone si une défaillance se forme pendant qu'une réplication des données se fait il peut potentiellement y avoir des données corrompue sur les base de données esclaves copiant à ce moment là)
+
+## Conclusion
+Même si une mise en place comme celle présentée sur le schéma dans le cours pour l'exemple est une méthode qui permettrait une certaine redondance et donc une réduction de perte des données et une plus haute disponibilité que sans, ce type d'infrastructure serait meilleurs si il existait au minimum deux base de données maitresse (donc écriture et lecture) et deux voir trois bases de données esclaves (donc uniquement lecture) avec des systèmes différents de réplication des données (donc du synchrone et de l'asynchrone).
