@@ -8,10 +8,10 @@ Nous avons séparons notre application en 3 microservices:
 - `api`
    - Elle gère les opérations sur les "computation".
 
-- `api1`
+- `api2`
    - Elle gère les opération sur les produits tels que l'ajout d'un produit et la récupération du dernier produit.
 
-- `api2`
+- `api3`
    - Elle gère les opération sur les commandes tel que l'ajout d'une commande et la récupération du status d'une commande.
 
 Avoir mis en place une infrastructure pour notre application nous donnés des avantages tels que:
