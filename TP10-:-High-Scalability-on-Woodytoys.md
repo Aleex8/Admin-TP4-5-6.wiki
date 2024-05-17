@@ -52,6 +52,8 @@ Voici comment nous avons procédés pour mettre en place RabbitMQ dans notre app
    l'aide du paramètre `routing_key` sous forme d'une chaîne JSON. La chaine JSON contient l'ID et le status de la commande.
 <img width="892" alt="image" src="https://github.com/Aleex8/Admin-TP4-5-6/assets/146028413/81ddc360-ef95-4b51-94a1-f97ca414efc0">
 
+4. Fonction `Callback`
+Voir code
 
 Utiliser un message broker (RabbitMQ) nous donnes plusieurs avantages tels que : 
    - **Séparation des microservices :** Les microservices peuvent échanger des informations de manière asynchrons sans être 
@@ -63,4 +65,68 @@ Utiliser un message broker (RabbitMQ) nous donnes plusieurs avantages tels que :
  - **Résistant aux pannes :** Si un microservice consommateur tombe en panne, les messages sont conservés dans la file d'attente RabbitMQ jusqu'à ce que le microservice soit de nouveau opérationnel pour les traiter. Cela permet d'éviter la perte de messages et garantit une reprise fluide du traitement.
 
 ## 3.Mise en place de l'API Gateway
+La mise en place d'une Api Gateway permet d'avoir une centralisation de toutes les requêtes des différents client afin de faire lui même les redirections vers les différents micro-services. Cela permet également de faire de l'authentification, de la surveillance du trafic et de la limitation des requêtes. 
 
+Nous avons mis en place notre Api Gateway à l'aide de notre service Nginx '`reverse-proxy`' en modifiant le fichier de configuration de celui-ci comme ceci : 
+```
+limit_req_zone $binary_remote_addr zone=api_limit:10m rate=1r/m;
+
+server {
+  listen 80;
+
+
+  location ^~ /api/products {
+    limit_req zone=api_limit burst=2 nodelay;
+    proxy_pass http://api2:5000;
+  }
+
+  location /api/orders {
+    limit_req zone=api_limit burst=2 nodelay;
+    proxy_pass http://api3:5000;
+  }
+
+  location /api/misc {
+    limit_req zone=api_limit burst=2 nodelay;
+    proxy_pass http://api:5000;
+  }
+
+  location / {
+    proxy_pass http://front:80;
+
+    # This limit has to stay because it's used to simulate a high traffic situation
+    limit_rate 300k;
+  }
+}
+```
+### Explication des lignes de la configuration
+- `limit_req_zone $binary_remote_addr zone=api_limit:10m rate=1r/m;`
+    - **$binary_remote_addr** : Utilise l'adresse IP du client sous forme binaire pour identifier les requêtes.
+    - **zone=api_limit:10m** : Définit une zone partagée nommée `api_limit` de 10 Mo pour stocker les données de limitation.
+    - **rate=1r/m** : Limite le taux de requêtes à 1 requête par minute pour chaque adresse IP.
+- `location ^~ /api/products { ... }`
+    - **limit_req zone=api_limit burst=2 nodelay;**
+    - **zone=api_limit** : Utilise la zone de limitation `api_limit` définie précédemment.
+    - **burst=2** : Permet jusqu'à 2 requêtes supplémentaires en rafale au-delà de la limite définie.
+    - **nodelay** : Traite immédiatement les requêtes en rafale sans délai.
+- `location /api/orders { ... }`
+    - **limit_req zone=api_limit burst=2 nodelay;**
+    - Utilise les mêmes paramètres de limitation que pour `/api/products`.
+- `location /api/misc { ... }`
+    - **limit_req zone=api_limit burst=2 nodelay;**
+    - Utilise les mêmes paramètres de limitation que pour les autres API.
+
+### Démonstration du fonctionnement
+<img width="960" alt="image" src="https://github.com/Aleex8/Admin-TP4-5-6/assets/115705028/126523b1-ad98-49b5-ab25-17b91d716418">
+
+> Ici l'image démontre bien que l'Api Gateway fait bien son travail et limite le nombres de requêtes par minutes par client
+
+1. Nous avons d'abord fais une requête en introduisant "blabla" et en cliquant sur le bouton "Heavy Computation"
+2. Nous avons ensuite voulu faire une deuxième requête en demandant d'afficher le dernier produit en cliquant sur "Get Last product"
+3. On peut bien remarquer que la deuxième demande a été refusée par l'Api car nous avons définis dans la configuration que chaque client (adresse IP)  n'a droit qu'à une requête par minute
+
+### Conclusion
+En conclusion on peut dire que les atouts de notre Api Gateway sont : 
+- Un point d'entrée unique permettant un contrôle du trafic
+- Un routage des demandes permettant d'autoriser ou non des requêtes de clients et de pouvoir appliquer des conditions sur les différentes requêtes
+- Une limitation des débits de requêtes afin de faire de la répartition de charge et permettre ainsi d'éviter des "failover" de micro-services du à une surcharge
+- Et pleins d'autres application que nos n'avons pas mis en place dans le cadre de ce TP
