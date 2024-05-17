@@ -54,13 +54,13 @@ Voici comment nous avons procédés pour mettre en place RabbitMQ dans notre app
 
 
 Utiliser un message broker (RabbitMQ) nous donnes plusieurs avantages tels que : 
-   - ** Séparation des microservices : ** Les microservices peuvent échanger des informations de manière asynchrons sans être 
+   - **Séparation des microservices :** Les microservices peuvent échanger des informations de manière asynchrons sans être 
    directement interdépendants. En envoyant un message à RabbitMQ, un microservice peut confier une tâche à un autre microservice 
    sans attendre de réponse immédiate.
 
-   - ** Répartition de la charge de travail : ** Les microservices peuvent êter scalés individuellement en fonctions de la charge de travail. Plusieurs instances d'un même microservice peuvent traiter les messages d'une file d'attente RabbitMQ, permettant ainsi de répartir la charge de travail.
+   - **Répartition de la charge de travail :** Les microservices peuvent êter scalés individuellement en fonctions de la charge de travail. Plusieurs instances d'un même microservice peuvent traiter les messages d'une file d'attente RabbitMQ, permettant ainsi de répartir la charge de travail.
 
- - ** Résistant aux pannes : ** Si un microservice consommateur tombe en panne, les messages sont conservés dans la file d'attente RabbitMQ jusqu'à ce que le microservice soit de nouveau opérationnel pour les traiter. Cela permet d'éviter la perte de messages et garantit une reprise fluide du traitement.
+ - **Résistant aux pannes :** Si un microservice consommateur tombe en panne, les messages sont conservés dans la file d'attente RabbitMQ jusqu'à ce que le microservice soit de nouveau opérationnel pour les traiter. Cela permet d'éviter la perte de messages et garantit une reprise fluide du traitement.
 
 ## 3.Mise en place de l'API Gateway
 
