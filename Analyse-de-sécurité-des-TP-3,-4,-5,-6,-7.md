@@ -27,7 +27,8 @@ Ce rapport est présenté par le groupe 2TL1-9 dont le groupe est composé de 3 
 
 Tous les biens étants représentés sur le schéma suivant :
  
-![Schéma-réseau-VPS2](https://github.com/Aleex8/Admin-TP4-5-6/assets/115705028/55216bd1-cae5-40c0-b8bc-4127fc111799)
+![Schéma-réseau-VPS3](https://github.com/Aleex8/Admin-TP4-5-6/assets/115705028/09f9238a-11d2-4704-9ca9-79d77d99278e)
+
 
 Sur notre schéma, nous pouvons voir tous les ports ouverts et utilisés par tous les conteneurs, ainsi que tous les ports ouverts sur le VPS qui sont utilisés par les différents conteneurs tels que le DNS, le Web et le Mail. Nous avons trois réseaux différents car la base de données, étant notre bien le plus précieux, a besoin d'être mise à l'écart dans un réseau séparé afin de garantir un maximum de sécurité. Les services Web, DNS et Mail sont sur le réseau 192.168.128.0/24, les services Web et PHP sur le réseau 192.168.144.0/24 et les services PHP et DB sur le réseau 192.168.160.0/24.
 
@@ -71,13 +72,13 @@ Les menaces pesant sur les serveurs mail et les mails en général sont les suiv
 
 |Numéro|    Menace   | Probabilité | Impact | Estimation du risque | Contre-mesure |
 | ---- | ----------- | ----------- | ------ | -------------------- | ------------- |
-|  #1  | Accèsnon-autorisé depuis le réseau | Moyenne | Fort | Élevé | Sécuriser des accès administrateur VPS |
-|  #2  | Id Spoofing |   Moyenne   |  Fort  |         Élevé        |     DNSSEC    |
-|  #3  | Cache poisonning | Moyenne | Fort  | Élevé                | DNSSEC        |
-|  #4  | Attaque Brute force | Moyen | Fort | Élevé | Utilisation de mot de passe fort et de Fail2Ban              |
-|  #5  | Phishing         | Elevé | Moyen | Élevé | Activer SpamAssassin et configurer DMARC                    |
-|  #6  | Spam             | Elevé | Faible | Moyen | Activer SpamAssassin et configurer DMARC                    |
-|  #7  | Injections requêtes SQL  | Moyen | Faible | Moyen  | Mise en place de Pare-feu ainsi que de requêtes SQL paramétrée |
+|  #1  | Accès non-autorisé depuis le réseau | Moyenne | Fort | Élevé | Mise à jour du système, Changement du port SSH, Création d'un utilisateur avec droits restreints, Désactivation de l’accès SSH pour root, Configuration d’un pare-feu (iptables), Installation de Fail2Ban, Authentification par clé SSH |
+|  #2  | Id Spoofing |   Moyenne   |  Fort  |         Élevé        |     DNSSEC, Configuration DNSSEC : inline-signing yes; dnssec-policy default;, DNS over HTTPS (DoH)    |
+|  #3  | Cache poisonning | Moyenne | Fort  | Élevé                | DNSSEC, DNS over HTTPS (DoH)       |
+|  #4  | Attaque Brute force | Moyen | Fort | Élevé | Utilisation de mots de passe forts, Installation de Fail2Ban, Configuration de pare-feu              |
+|  #5  | Phishing         | Elevé | Moyen | Élevé | Activation des filtres anti-spam (SpamAssassin), Configuration de DMARC, DKIM, SPF, Utilisation de chiffrement de bout en bout (S/MIME, PGP)                    |
+|  #6  | Spam             | Elevé | Faible | Moyen | Activation des filtres anti-spam (SpamAssassin), Configuration de DMARC, DKIM, SPF                    |
+|  #7  | Injections requêtes SQL  | Moyen | Faible | Moyen  | Utilisation de requêtes SQL paramétrées, Isolation de la base de données, Configuration de pare-feu, Utilisation d’un serveur intermédiaire, Configuration d’un reverse proxy |
 
 
 ***
