@@ -73,6 +73,8 @@ Le service mail passe bien les tests sur MXTools
 
 ### 2.3. Filtrage du spam
 SpamAssassin a bien été activé et le service mail passes bien les test de DKIM validator pour les spams
+<img width="1172" alt="image" src="https://github.com/Aleex8/Admin-TP4-5-6/assets/146028413/df259bab-e464-41e7-98c8-d6452f75a603">
+<img width="463" alt="image" src="https://github.com/Aleex8/Admin-TP4-5-6/assets/146028413/84e95bd8-e8df-46a2-9f80-155ba40bafde">
 
 
 
