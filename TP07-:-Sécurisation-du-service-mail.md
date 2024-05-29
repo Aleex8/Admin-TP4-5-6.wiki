@@ -44,3 +44,38 @@ Afin de vérifier plus en détail les envois de mail, nous vérifions les logs p
 
 ## 2. Sécurisation du service mail
 ### 2.1. Analyse du chiffrement TLS
+
+### 2.2. Authentification du domaine
+#### 2.2.1. L’alignement des records MX-PTR-A
+Nous pouvons voir que Le Reverse DNS du serveur mail correspond au Forward DNS (record A) du MX du sous-domaine
+<img width="1044" alt="image" src="https://github.com/Aleex8/Admin-TP4-5-6/assets/146028413/9fd5ada6-02f1-4ea0-951c-5a74d442a552">
+
+#### 2.2.2. SPF
+SPF est correctement configuré pour le sous-domaine\
+<img width="372" alt="image" src="https://github.com/Aleex8/Admin-TP4-5-6/assets/146028413/8dd47aa7-607d-423f-b210-9f3c96d8f728">\
+Le service mail passe bien les tests MXTools et DKIM validator pour SPF
+![image](https://github.com/Aleex8/Admin-TP4-5-6/assets/146028413/d9555c05-92e5-4aca-a25e-ea19df5e83c6)
+<img width="470" alt="image" src="https://github.com/Aleex8/Admin-TP4-5-6/assets/146028413/9c72e26e-142d-43e7-902d-82f433a65223">
+
+
+
+#### 2.2.3. DKIM
+Le serveur mail contient un RR DKIM valide par n'importe quel autre client
+<img width="1022" alt="image" src="https://github.com/Aleex8/Admin-TP4-5-6/assets/146028413/9a3e08d7-639b-44b5-b552-867b1c628728">\
+Le service mail passes bien les tests DKIM Validator\
+<img width="472" alt="image" src="https://github.com/Aleex8/Admin-TP4-5-6/assets/146028413/894a79cd-320e-43ba-8e38-d383ff3fb16f">
+
+#### 2.2.4 DMARC
+Nous avons configuré une politique cohérente et correcte pour le sous-domaine
+<img width="1203" alt="image" src="https://github.com/Aleex8/Admin-TP4-5-6/assets/146028413/59a1b7f9-da58-4b61-b333-564f3b3dda13">
+Le service mail passe bien les tests sur MXTools
+<img width="889" alt="image" src="https://github.com/Aleex8/Admin-TP4-5-6/assets/146028413/cdedc530-ed7a-456c-b9e8-766cc87c755a">
+
+### 2.3. Filtrage du spam
+SpamAssassin a bien été activé et le service mail passes bien les test de DKIM validator pour les spams
+
+
+
+
+
+
